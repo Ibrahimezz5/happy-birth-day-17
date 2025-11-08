@@ -13,12 +13,12 @@
 
     .balloon{
         position:absolute;
-        width:12vw;
-        height:16vw;
-        min-width:60px;
-        min-height:80px;
-        max-width:90px;
-        max-height:120px;
+        width:18vw; /* تكبير الحجم */
+        height:22vw;
+        min-width:100px;
+        min-height:120px;
+        max-width:140px;
+        max-height:160px;
         background:#ff8787;
         border-radius:50% 50% 45% 45%;
         cursor:pointer;
@@ -27,23 +27,19 @@
         justify-content:center;
         color:white;
         font-weight:bold;
-        font-size:2.8vw;
-        box-shadow:0 0 6px rgba(0,0,0,0.2);
-        transition: transform .2s;
-    }
-
-    .balloon:active{
-        transform: scale(1.15);
+        font-size:3.5vw;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        transition: transform .2s, opacity .3s;
     }
 
     .string{
-        width:0.3vw;
-        min-width:2px;
-        height:4vw;
-        min-height:30px;
+        width:0.4vw;
+        min-width:3px;
+        height:5vw;
+        min-height:40px;
         background:#333;
         position:absolute;
-        bottom:-4vw;
+        bottom:-5vw;
         left:50%;
         transform:translateX(-50%);
     }
@@ -54,7 +50,7 @@
         left:50%;
         transform:translate(-50%,-50%);
         background:white;
-        padding:18px 26px;
+        padding:20px 30px;
         border-radius:12px;
         font-size:4vw;
         font-weight:bold;
@@ -78,7 +74,10 @@ const wishes = [
     "إن شاء الله سنة حلوة عليك يا رغد ✨",
     "عقبال 100 سنة يا رغد 💖",
     "ربي يحقق أحلامك يا رغد 🌸",
-    "سعادة دائمة يا رغد 🎂"
+    "سعادة دائمة يا رغد 🎂",
+    "لا تنسي برضواني اكبر منك يا صغننة",
+    "كوتي كوتي ",
+    "عقبل 500 سنة زي فانغ يوان "
 ]
 
 function createBalloon(){
@@ -88,8 +87,8 @@ function createBalloon(){
     const randomWish = wishes[Math.floor(Math.random()*wishes.length)];
     b.dataset.text = randomWish;
 
-    b.style.left = Math.random()*90 + "vw";
-    b.style.bottom = "-20vh";
+    b.style.left = Math.random()*85 + "vw"; // أقل من 90 لتناسب الحجم
+    b.style.bottom = "-25vh";
 
     const str = document.createElement("div");
     str.className = "string";
@@ -97,9 +96,9 @@ function createBalloon(){
 
     document.body.appendChild(b);
 
-    let pos = -20;
+    let pos = -25;
     const move = setInterval(()=>{
-        pos+=0.04*window.innerHeight/100; // ثلث السرعة
+        pos+=0.04*window.innerHeight/100; // سرعة مناسبة
         b.style.bottom = pos+"vh";
         if(pos>120) {
             b.remove();
@@ -107,11 +106,19 @@ function createBalloon(){
         }
     },10);
 
-    b.onclick = () =>{
+    b.addEventListener('click', ()=>{
         clearInterval(move);
+        explodeBalloon(b);
         showMsg(b.dataset.text);
-        b.remove();
-    }
+    });
+}
+
+// تأثير الانفجار البسيط
+function explodeBalloon(balloon){
+    balloon.style.transition = "transform 0.3s, opacity 0.3s";
+    balloon.style.transform = "scale(2) rotate(20deg)";
+    balloon.style.opacity = "0";
+    setTimeout(()=>{balloon.remove()},300);
 }
 
 function showMsg(text){
