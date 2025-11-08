@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Balloon Pop - رغد</title>
+<style>
+    body{
+        background: #ffecec;
+        margin:0;
+        overflow:hidden;
+        font-family: "Cairo", sans-serif;
+    }
+
+    .balloon{
+        position:absolute;
+        width:12vw;
+        height:16vw;
+        min-width:60px;
+        min-height:80px;
+        max-width:90px;
+        max-height:120px;
+        background:#ff8787;
+        border-radius:50% 50% 45% 45%;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-weight:bold;
+        font-size:2.8vw;
+        box-shadow:0 0 6px rgba(0,0,0,0.2);
+        transition: transform .2s;
+    }
+
+    .balloon:active{
+        transform: scale(1.15);
+    }
+
+    .string{
+        width:0.3vw;
+        min-width:2px;
+        height:4vw;
+        min-height:30px;
+        background:#333;
+        position:absolute;
+        bottom:-4vw;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+    #msg{
+        position:fixed;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        background:white;
+        padding:18px 26px;
+        border-radius:12px;
+        font-size:4vw;
+        font-weight:bold;
+        display:none;
+        box-shadow:0 0 20px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+
+    @media (min-width:700px){
+        #msg{ font-size:22px; }
+    }
+</style>
+</head>
+<body>
+
+<div id="msg"></div>
+
+<script>
+const wishes = [
+    "كل سنة وانتِ طيبة يا رغد 🎉",
+    "إن شاء الله سنة حلوة عليك يا رغد ✨",
+    "عقبال 100 سنة يا رغد 💖",
+    "ربي يحقق أحلامك يا رغد 🌸",
+    "سعادة دائمة يا رغد 🎂"
+]
+
+function createBalloon(){
+    const b = document.createElement("div");
+    b.className = "balloon";
+
+    const randomWish = wishes[Math.floor(Math.random()*wishes.length)];
+    b.dataset.text = randomWish;
+
+    b.style.left = Math.random()*90 + "vw";
+    b.style.bottom = "-20vh";
+
+    const str = document.createElement("div");
+    str.className = "string";
+    b.appendChild(str);
+
+    document.body.appendChild(b);
+
+    let pos = -20;
+    const move = setInterval(()=>{
+        pos+=0.04*window.innerHeight/100; // ثلث السرعة
+        b.style.bottom = pos+"vh";
+        if(pos>120) {
+            b.remove();
+            clearInterval(move);
+        }
+    },10);
+
+    b.onclick = () =>{
+        clearInterval(move);
+        showMsg(b.dataset.text);
+        b.remove();
+    }
+}
+
+function showMsg(text){
+    const m = document.getElementById("msg");
+    m.innerText = text;
+    m.style.display = "block";
+    setTimeout(()=>{m.style.display="none"},1500);
+}
+
+// ظهور البالونات كل 1.8 ثانية
+setInterval(createBalloon,1800);
+</script>
+
+</body>
+</html>
